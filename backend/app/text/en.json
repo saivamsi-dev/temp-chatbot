@@ -1,0 +1,65 @@
+{
+  "ask_name": "Great, you're in. What's your full name?",
+  "bad_name": "That doesn't look like a name. Please type your full name, without numbers or symbols.",
+  "nice_to_meet": "Nice to meet you, {name}! I'll use this on your invoices.",
+
+  "ask_sell": "Tell me what you sell, in your own words.",
+  "too_short": "Could you tell me a bit more?",
+  "picked_categories": "I've picked these categories for you. Tap to change, up to 4.",
+  "no_match": "I couldn't match that exactly. Pick up to 4 categories that fit, or type to search.",
+  "search_results": "Here's what I found. Pick up to 4.",
+  "pick_1_to_4": "Please pick between 1 and 4 categories.",
+
+  "ask_store_name": "What's your store called? Type a name, or pick one of these:",
+  "weak_name": "'{name}' is hard for buyers to find or remember. Keep it, or try something like {alt}?",
+  "name_taken": "'{name}' is already taken. Try another name?",
+  "bad_store_name": "Please use 3 to 50 characters for your store name.",
+  "name_ok": "{name} is available.",
+
+  "ask_logo": "Want a logo? Upload one, or use this one made from your store name.",
+  "upload_hint": "Go ahead and upload a JPG, PNG or WebP image, up to 5 MB.",
+
+  "ask_pincode": "Where's your shop? Type its 6-digit pincode.",
+  "bad_pincode": "A pincode has 6 digits, like 490006. Please try again.",
+  "location_found": "{city}, {state}.",
+  "state_found": "That's in {state}.",
+  "ask_city": "Which town or city in {state}?",
+  "ask_area": "Which area is your shop in? Pick one, or type it.",
+  "ask_street": "And the street or a landmark?",
+  "ask_city_state": "I couldn't find that pincode. Check it and type it again, or type your city and state, like: Durg, Chhattisgarh",
+  "bad_city_state": "Please type both, separated by a comma, like: Durg, Chhattisgarh",
+  "ask_door": "What's the shop or building number?",
+  "ask_street_area": "And the street and area?",
+  "too_short_field": "That looks too short. Could you type it again?",
+
+  "ask_delivery": "How will customers get their orders?",
+  "ask_radius": "How far do you deliver?",
+  "pick_option": "Please pick one of the options.",
+
+  "ask_email": "Want order alerts and invoices on email too? It also helps you recover your account. Type your email, or skip.",
+  "bad_email": "That email doesn't look right. Please check it, or skip.",
+  "email_typo": "Did you mean {fixed}?",
+
+  "ask_referral": "Did someone refer you to Shopzzy?",
+  "ask_referral_code": "What's the referral code?",
+  "bad_referral_code": "Referral codes are 4 to 20 letters or numbers. Please check it.",
+
+  "review": "Here's your store. Tap anything to change it. Accept the Terms & Conditions to create it.",
+  "terms_required": "Please accept the Terms & Conditions to create your store.",
+  "missing_fields": "A few details are still missing.",
+
+  "store_live": "{name} is live! Here's your store link: {link}",
+  "ask_product": "Let's add your first product so buyers have something to see. What's it called?",
+  "ask_price": "What's the price? You can add the pack size too, like: 180 for 500 g",
+  "bad_price": "Please type a price, like: 180 or 180 for 500 g",
+  "product_added": "Added {name} at Rs {price}.",
+  "all_set": "You're all set. Here's what's left to make your store stand out.",
+
+  "chip_yes": "Yes", "chip_no": "No",
+  "chip_use_initials": "Use this", "chip_upload": "Upload photo", "chip_later": "Later",
+  "chip_keep": "Keep it",
+  "chip_delivery": "Home delivery", "chip_pickup": "Shop pickup", "chip_both": "Both",
+  "chip_3": "3 km", "chip_5": "5 km", "chip_10": "10 km", "chip_city": "Whole city",
+  "chip_skip": "Skip",
+  "chip_add_logo": "Add a logo", "chip_design": "Choose a design", "chip_subscription": "Pick a plan", "chip_more_products": "Add more products"
+}

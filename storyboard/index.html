@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopzzy onboarding storyboard</title>
+<meta name="claude:search" content="A storyboard for a conversational, agent-led seller onboarding flow for an ecommerce store builder. It compares the current four-step form wizard with a chat where an assistant asks one question at a time, shown as a sequence of phone mock-ups with notes. Also called a chat onboarding flow, UX storyboard or conversation design spec.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1526);--ink:light-dark(#0f1d36,#e6edf8);--mute:light-dark(#566480,#9fb0cc);
+--navy:#1d3d84;--blue:#3d86e0;--green:#1f9d5c;--red:#d2463a;
+--panel:light-dark(#eef3fb,#14213a);--line:light-dark(#d5deec,#253556)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3vw,36px);font-weight:600;margin-bottom:10px}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.top{background:var(--navy);color:#fff}
+.top p{color:#d6e2f7}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.figs div{border-top:3px solid #fff;padding-top:8px}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 Poppins,sans-serif}
+.figs span{font-size:14px;color:#c8d6f0}
+.nav{display:flex;gap:18px;padding-block:14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.nav a{color:var(--ink);font-weight:600;text-decoration:none;flex:none;padding:10px 0}
+.nav a:hover{color:var(--blue)}
+.small{font-size:13px;color:var(--mute)}
+.top .small{color:#b9c8e6}
+/* current flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
+.st{background:var(--panel);border-radius:14px;padding:16px}
+.st h3{font-size:16px;margin-bottom:6px}
+.st ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.st li{margin-bottom:4px}
+.st .n{font:600 13px Poppins,sans-serif;color:var(--blue)}
+.bad{color:var(--red);font-weight:600}
+/* comparison */
+.cmp{width:100%;border-collapse:collapse;margin-top:16px}
+.cmp th,.cmp td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-family:Poppins,sans-serif;font-weight:600}
+.cmp td:last-child{color:var(--green);font-weight:600}
+/* principles */
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 28px;margin-top:18px}
+.pr b{display:block;font-family:Poppins,sans-serif;font-weight:600;margin-bottom:2px}
+/* storyboard */
+.sb{background:var(--panel)}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:22px;margin-top:22px}
+.fr{background:var(--bg);border-radius:20px;padding:18px;display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:20px}
+.fr .no{font:700 13px Poppins,sans-serif;color:var(--blue)}
+.fr h3{margin:2px 0 10px}
+.fr dl{margin:0;font-size:14.5px}
+.fr dt{font-weight:600;margin-top:10px;font-size:13px;color:var(--mute)}
+.fr dd{margin:2px 0 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:#fde8c8;color:#7a4300;margin-bottom:6px}
+/* phone */
+.ph{border:9px solid #0f1d36;border-radius:32px;background:#f3f6fb;color:#0f1d36;overflow:hidden;align-self:start}
+.ph header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13.5px}
+.av{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font:700 13px Poppins,sans-serif;flex:none}
+.ph header small{display:block;color:#bcd0f2;font-size:11.5px}
+.pg{margin-left:auto;font-size:11.5px;color:#bcd0f2}
+.ch{padding:12px 10px 14px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.4;min-height:340px}
+.b{max-width:86%;padding:8px 11px;border-radius:14px}
+.a{background:#fff;border:1px solid #dde5f1;border-bottom-left-radius:4px;align-self:flex-start}
+.u{background:var(--blue);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.sys{align-self:center;font-size:11.5px;color:#5d6b85;background:#e4ebf6;padding:3px 9px;border-radius:99px}
+.cs{display:flex;flex-wrap:wrap;gap:6px}
+.c{border:1px solid var(--blue);color:#1d5fb8;background:#fff;border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:500}
+.c.on{background:var(--blue);color:#fff}
+.cd{background:#fff;border:1px solid #dde5f1;border-radius:12px;padding:9px 11px;font-size:12.5px;align-self:stretch}
+.cd .r{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #e3e9f3}
+.cd .r:last-child{border:0}
+.cd .r span:first-child{color:#5d6b85}
+.cd .r span:last-child{text-align:right}
+.ed{color:#1d5fb8;font-weight:600}
+.ok{color:var(--green);font-weight:600}
+.btn{background:var(--green);color:#fff;text-align:center;border-radius:10px;padding:8px;font-weight:600;font-size:13px;align-self:stretch}
+.logo{width:46px;height:46px;border-radius:12px;background:#f2a93b;color:#fff;display:grid;place-items:center;font:700 17px Poppins,sans-serif}
+.img{width:100%;height:84px;border-radius:10px;background:linear-gradient(135deg,#e7a33a,#b8481f);display:grid;place-items:center;color:#fff;font-size:12px}
+.chk{display:flex;gap:7px;align-items:flex-start;font-size:12.5px}
+.chk i{width:15px;height:15px;border-radius:4px;background:var(--blue);flex:none;margin-top:2px}
+.hero .ph{max-width:320px;justify-self:center;width:100%}
+/* questions */
+.qs{counter-reset:q;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 28px;margin-top:16px;padding:0;list-style:none}
+.qs li{border-top:2px solid var(--line);padding-top:10px}
+.qs b{font-family:Poppins,sans-serif;font-weight:600}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:16px}
+.arch div{background:var(--panel);border-radius:14px;padding:16px;font-size:14.5px}
+.arch code{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:5px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+@media(max-width:640px){.fr{grid-template-columns:1fr}.fr .ph{max-width:320px;width:100%;justify-self:center}.figs{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band top">
+ <div class="in hero">
+  <div>
+   <p class="small">Shopzzy seller onboarding · draft for review</p>
+   <h1>Turn a 4-step form into one conversation that ends with a live store</h1>
+   <p style="margin-top:16px">Today a new seller logs in, fills four form screens, creates the store, and only then is sent to a separate Terms page before landing on an empty dashboard. The proposed assistant asks one question at a time, fills the same fields for the seller, takes consent before the store is created, and finishes by adding the first product.</p>
+   <div class="figs">
+    <div><b>7 → 1</b><span>screens and pages, down to one chat</span></div>
+    <div><b>10 → 6</b><span>things the seller types</span></div>
+    <div><b>40+ → 3</b><span>category chips to scan, down to a confirm</span></div>
+   </div>
+   <p class="small" style="margin-top:12px">Counted from the 2 min 26 s screen recording of the current flow.</p>
+  </div>
+  <div class="ph" id="heroPhone"></div>
+ </div>
+</section>
+
+<div class="band" style="padding-block:0">
+ <nav class="in nav scroll">
+  <a href="#today">Current flow</a><a href="#principles">How the agent behaves</a><a href="#storyboard">Storyboard</a><a href="#compare">Before and after</a><a href="#build">Build notes</a><a href="#questions">Open questions</a>
+ </nav>
+</div>
+
+<section class="band" id="today">
+ <div class="in">
+  <h2>What the current flow asks, and where it hurts</h2>
+  <p>Stepped through from the screen recording. Pain points are in red.</p>
+  <div class="flow" id="flow"></div>
+ </div>
+</section>
+
+<section class="band" id="principles" style="padding-top:0">
+ <div class="in">
+  <h2>How the agent behaves</h2>
+  <div class="pr" id="pr"></div>
+ </div>
+</section>
+
+<section class="band sb" id="storyboard">
+ <div class="in">
+  <h2>Storyboard: one frame per question</h2>
+  <p>Each frame is one turn of the conversation. The notes say which field it fills, what it replaces from today's form, and what happens when the answer is unclear. Seller details are sample data taken from the recording; the agent's name is a placeholder.</p>
+  <div class="frames" id="frames"></div>
+ </div>
+</section>
+
+<section class="band" id="compare">
+ <div class="in">
+  <h2>Before and after</h2>
+  <table class="cmp stack">
+   <thead><tr><th>Area</th><th>Today (from the recording)</th><th>Proposed</th></tr></thead>
+   <tbody id="cmp"></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band" id="build" style="padding-top:0">
+ <div class="in">
+  <h2>Build notes: the agent fills the same store record</h2>
+  <p>The chat is a front end on the existing store-creation API, not a new data model. The LLM picks the next question and extracts values; deterministic tools validate and save them.</p>
+  <div class="arch" id="arch"></div>
+ </div>
+</section>
+
+<section class="band sb" id="questions">
+ <div class="in">
+  <h2>Open questions before we build</h2>
+  <ol class="qs" id="qs"></ol>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+const flow=[
+ ["Login","Seller and employee login sit on one page with two phone fields.",["Phone + Send OTP, then type the 6-digit OTP by hand","<span class=bad>Two identical forms side by side: easy to use the wrong one</span>"]],
+ ["Step 1 · Identity","Logo, full name, store name, referral code, store categories.",["<span class=bad>40+ category chips in no order; 'Food' had to be searched</span>","<span class=bad>Store name 'abc' and lowercase name accepted as is</span>","<span class=bad>Referral code asked of everyone</span>"]],
+ ["Step 2 · Contact","Mobile (auto-filled, locked) and optional email.",["<span class=bad>A whole step for one optional field</span>","No check for email typos"]],
+ ["Step 3 · Address","Pincode fills city, town and state. Then door, street, area.",["Pincode lookup works well","<span class=bad>Address split over 3 boxes the seller must map by hand</span>","Town duplicates city"]],
+ ["Step 4 · Review","Summary card, then Create Store.",["Edit means going Back step by step"]],
+ ["After creation","Lands on Settings › Terms & Conditions inside the dashboard.",["<span class=bad>Consent asked after the store already exists, with a Decline button</span>","<span class=bad>Read Terms opens a separate website</span>"]],
+ ["End state","Dashboard with Products, Orders, Design, Delivery, Subscription.",["<span class=bad>Nothing tells the seller what to do next</span>","No store link to share, no first product"]]
+];
+$('flow').innerHTML=flow.map((s,i)=>`<div class=st><div class=n>${i+1}</div><h3>${s[0]}</h3><div class=small style="font-size:14px">${s[1]}</div><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const pr=[
+ ["One question per turn","Short, plain, in the seller's language. Never a wall of fields."],
+ ["Tap or type","Every question offers quick-reply chips, and free text or voice always works."],
+ ["Infer, then confirm","The agent guesses categories, splits the address and suggests names; the seller confirms with one tap."],
+ ["Never ask twice","Phone from OTP, city from pincode, referral from the invite link."],
+ ["Everything stays editable","Tap any earlier answer to change it. Progress saves, so a dropped seller resumes where they left."],
+ ["Validated by code, not the model","Pincode, email, store-name checks and saving run as tools. The model never writes to the database directly."]
+];
+$('pr').innerHTML=pr.map(p=>`<div><b>${p[0]}</b>${p[1]}</div>`).join('');
+
+// message kinds: a agent, u user, s system pill, c chips (prefix * = selected), k raw card html
+const F=[
+ {t:"Welcome, language and sign-in",p:"1 of 9",m:[
+  ["a","Namaste! I'm Zippy. I'll set up your Shopzzy store in a couple of minutes. Which language suits you?"],
+  ["c",["*English","हिन्दी","తెలుగు","தமிழ்"]],
+  ["a","What's your mobile number?"],["u","98765 43210"],
+  ["s","OTP read automatically · verified"]],
+  fills:"Language, phone (verified)",rep:"Login page with separate Seller and Employee forms, manual OTP entry",
+  edge:"If the number belongs to an employee, the agent routes them to their assigned store: no second form. A returning seller who quit midway is picked up at their next unanswered question."},
+ {t:"Seller's name",p:"2 of 9",m:[
+  ["a","Great, you're in. What's your full name?"],["u","sai vamsi rao"],
+  ["a","Nice to meet you, <b>Sai Vamsi Rao</b>! I'll use this on your invoices."]],
+  fills:"Full name (auto title-cased)",rep:"'Your Full Name' field, Step 1",
+  edge:"One-word answers ('Sai') are accepted; the agent asks for a surname only if invoices need it."},
+ {t:"What do you sell?",p:"3 of 9",m:[
+  ["a","Tell me what you sell, in your own words."],["u","Homemade mango pickles, papads and sweets"],
+  ["a","Sounds tasty. I've picked these categories for you:"],
+  ["c",["*Food","*Snacks","*Grocery","+ Add"]],
+  ["c",["Looks right","Change"]]],
+  fills:"Store categories (up to 4)",rep:"Grid of 40+ category chips with search",
+  edge:"Vague answer ('many things') gets one follow-up. If nothing matches, the agent shows the 8 closest categories plus search. Only categories from the fixed list are allowed."},
+ {t:"Store name",p:"4 of 9",m:[
+  ["a","What's your store called? Or pick one of these:"],
+  ["c",["Amma's Pickle House","Rao Homemade Foods","Durg Pickle Co."]],
+  ["u","abc"],
+  ["a","'abc' is hard for buyers to find or remember. Keep it, or try something like <b>Amma's Pickle House</b>?"],
+  ["u","Amma Pickles"],["a","<span class=ok>Amma Pickles</span> is available."]],
+  fills:"Store name",rep:"'Store Name' field, which accepted 'abc'",
+  edge:"The nudge is a suggestion, never a block: a second 'keep it' is accepted. Names are checked for duplicates if store names must be unique."},
+ {t:"Logo",p:"5 of 9",m:[
+  ["a","Want a logo? Upload one, or use this one I made from your store name."],
+  ["k","<div style='display:flex;gap:10px;align-items:center'><div class=logo>AP</div><div>Amma Pickles<br><span style='color:#5d6b85'>Generated from initials</span></div></div>"],
+  ["c",["*Use this","Upload photo","Later"]]],
+  fills:"Logo",rep:"Optional logo circle at the top of Step 1",
+  edge:"'Later' adds it to the post-onboarding checklist instead of being forgotten."},
+ {t:"Shop location",p:"6 of 9",m:[
+  ["a","Where's your shop?"],["c",["Use my location","Type pincode"]],
+  ["u","490006"],
+  ["a","<span class=ok>Durg, Chhattisgarh.</span> Now type the shop address however you'd normally write it."],
+  ["u","G-pocket 30/A, Maroda Sector, Bhilai"],
+  ["k","<div class=r><span>Door / building</span><span>G-pocket</span></div><div class=r><span>Street</span><span>30/A</span></div><div class=r><span>Area</span><span>Maroda Sector, Bhilai</span></div><div class=r><span>City, state</span><span>Durg, Chhattisgarh</span></div>"],
+  ["c",["*Correct","Edit"]]],
+  fills:"Pincode, city, town, state, door, street, area",rep:"Step 3: seven address fields",
+  edge:"Location denied → pincode. If parsing is unsure, the agent asks only for the missing piece ('Which street is that on?'). Your Terms already mention Google APIs for address autofill."},
+ {t:"How customers get orders",p:"7 of 9",tag:"New question",m:[
+  ["a","How will customers get their orders?"],
+  ["c",["Home delivery","Shop pickup","*Both"]],
+  ["a","How far do you deliver?"],
+  ["c",["3 km","*5 km","10 km","Whole city"]]],
+  fills:"Delivery settings",rep:"Nothing today: Delivery is set up later from the dashboard menu",
+  edge:"Proposed addition. Drop it if delivery setup should stay out of onboarding."},
+ {t:"Email and referral",p:"8 of 9",m:[
+  ["a","Want order alerts and invoices on email too? It also helps you recover your account."],
+  ["c",["Add email","Skip, phone is fine"]],
+  ["u","priya.seller@gmal.com"],
+  ["a","Did you mean <b>@gmail.com</b>?"],["c",["*Yes, fix it","No"]],
+  ["a","Last one: did someone refer you to Shopzzy?"],["c",["Yes","*No"]]],
+  fills:"Email (optional), referral code",rep:"Step 2 Contact screen, referral field in Step 1",
+  edge:"Referral code is asked only after 'Yes', and skipped entirely if the seller arrived through a referral link."},
+ {t:"Review and agree",p:"9 of 9",m:[
+  ["a","Here's your store. Tap anything to change it."],
+  ["k","<div class=r><span>Store</span><span>Amma Pickles <span class=ed>Edit</span></span></div><div class=r><span>Owner</span><span>Sai Vamsi Rao <span class=ed>Edit</span></span></div><div class=r><span>Sells</span><span>Food, Snacks, Grocery <span class=ed>Edit</span></span></div><div class=r><span>Address</span><span>G-pocket, 30/A, Maroda Sector, Bhilai, Durg 490006 <span class=ed>Edit</span></span></div><div class=r><span>Delivery</span><span>Both, 5 km <span class=ed>Edit</span></span></div>"],
+  ["k","<div class=chk><i></i><span>I accept the <span class=ed>Terms &amp; Conditions</span></span></div>"],
+  ["k","<div class=btn>Create my store</div>"]],
+  fills:"Consent, final confirmation",rep:"Step 4 Review, and the separate Terms page shown after creation",
+  edge:"Terms open in a sheet inside the chat, not a new website. The store is created only after consent, so there is no 'Decline' after the fact."},
+ {t:"Store is live",p:"Done",m:[
+  ["s","Store created"],
+  ["a","<b>Amma Pickles is live!</b> Here's your store link:"],
+  ["k","<div style='font-weight:600;color:#1d5fb8'>shopzzy.in/amma-pickles</div><div style='color:#5d6b85'>Example link format</div>"],
+  ["c",["Share on WhatsApp","Copy link"]],
+  ["a","Let's add your first product so buyers have something to see. Snap or upload a photo."]],
+  fills:"—",rep:"Landing on Settings › Terms with an empty dashboard",
+  edge:"Seller can say 'later' and go straight to the dashboard; the checklist (next frame) remembers what's left."},
+ {t:"First product, then hand-off",p:"After",tag:"New step",m:[
+  ["k","<div class=img>Photo uploaded</div>"],
+  ["a","Looks like mango pickle. I drafted this:"],
+  ["k","<div class=r><span>Name</span><span>Mango Pickle</span></div><div class=r><span>Category</span><span>Food</span></div><div class=r><span>Price</span><span>?</span></div>"],
+  ["a","What's the price, and the pack size?"],["u","180 for 500 g"],
+  ["a","<span class=ok>Added.</span> Still to do: choose a design, pick a plan, add more products."],
+  ["c",["Go to dashboard","Add another"]]],
+  fills:"First product; checklist for logo, design, subscription",rep:"Empty Products page",
+  edge:"The draft is always shown for confirmation; the agent never publishes a price it guessed."}
+];
+
+const msg=([k,v])=>k=="a"?`<div class="b a">${v}</div>`:k=="u"?`<div class="b u">${v}</div>`:k=="s"?`<div class=sys>${v}</div>`:k=="c"?`<div class=cs>${v.map(x=>x[0]=="*"?`<span class="c on">${x.slice(1)}</span>`:`<span class=c>${x}</span>`).join('')}</div>`:`<div class=cd>${v}</div>`;
+const phone=f=>`<header><div class=av>Z</div><div>Zippy<small>Shopzzy store setup</small></div><span class=pg>${f.p}</span></header><div class=ch>${f.m.map(msg).join('')}</div>`;
+
+$('heroPhone').innerHTML=phone(F[2]);
+$('frames').innerHTML=F.map((f,i)=>`<article class=fr><div class=ph>${phone(f)}</div><div><div class=no>Frame ${i+1}</div>${f.tag?`<span class=tag>${f.tag}</span>`:''}<h3>${f.t}</h3><dl><dt>Fills</dt><dd>${f.fills}</dd><dt>Replaces</dt><dd>${f.rep}</dd><dt>When the answer is unclear</dt><dd>${f.edge}</dd></dl></div></article>`).join('');
+
+const cmp=[
+ ["Screens and pages","7: login, 4 wizard steps, in-app Terms, external Terms site","1 chat, Terms in a sheet"],
+ ["Typed inputs","10: phone, OTP, name, store name, category search, email, pincode, door, street, area","6: phone, name, what you sell, store name, pincode, one address line (OTP auto-read, email optional)"],
+ ["Categories","Scan 40+ chips, search, select up to 4","Describe products, confirm 3 suggestions"],
+ ["Terms consent","After the store exists, on a separate page","Before 'Create my store', inline"],
+ ["Data quality","'abc' store name, lowercase name, no email typo check","Name nudge, title-casing, email typo fix, address parsing"],
+ ["End state","Empty dashboard on the Terms page","Live store link, first product, a to-do checklist"]
+];
+$('cmp').innerHTML=cmp.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const arch=[
+ ["Store record (slots)","<code>language, phone, full_name, categories[≤4], store_name, logo, pincode, city, town, state, door, street, area, delivery_mode, delivery_radius, email, referral_code, terms_accepted_at</code>. The conversation ends when every required slot is filled and confirmed."],
+ ["Tools the agent calls","<code>send_otp</code>, <code>verify_otp</code>, <code>lookup_pincode</code>, <code>parse_address</code>, <code>match_categories</code> (fixed list only), <code>suggest_store_names</code>, <code>check_store_name</code>, <code>validate_email</code>, <code>create_store</code>, <code>draft_product_from_photo</code>, <code>create_product</code>."],
+ ["Guardrails","<code>create_store</code> refuses without <code>terms_accepted_at</code>. Every value the model extracts is shown back for confirmation before it is saved. Progress is saved after each turn so sessions resume."],
+ ["Fallback","A 'Fill a form instead' link opens today's wizard with whatever the chat already collected, so no seller is stuck if the agent fails."]
+];
+$('arch').innerHTML=arch.map(a=>`<div><h3 style="font-size:16px;margin-bottom:6px">${a[0]}</h3>${a[1]}</div>`).join('');
+
+const qs=[
+ ["Agent name and voice","'Zippy' is a placeholder. Formal or friendly tone?"],
+ ["Languages at launch","English plus which Indian languages? Voice input too?"],
+ ["Delivery question","Keep frame 7 in onboarding, or move it to the checklist?"],
+ ["First product","Part of onboarding (frame 11), or an optional next step?"],
+ ["Store names and links","Must names be unique? Is there a public store URL to share?"],
+ ["Employees","Should employees also enter through the chat, or keep a separate login?"],
+ ["Location","Is a maps or geocoding API available for 'Use my location' and address parsing?"],
+ ["Form fallback","Keep the classic wizard as a fallback, or retire it?"]
+];
+$('qs').innerHTML=qs.map(q=>`<li><b>${q[0]}</b><br>${q[1]}</li>`).join('');
+}
+</script>
+</body>
+</html>
