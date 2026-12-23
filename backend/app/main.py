@@ -7,7 +7,7 @@ from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -16,9 +16,11 @@ from . import db, flow, pincode, rules, shopzzy
 pincode.local()  # load the ~19k pincodes (about 1.5 s) at startup, not on a seller's first lookup
 
 UPLOAD_DIR = db.images_dir()  # seller_data/images/<phone>/...
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+if not db.cloud:
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 MAX_UPLOAD = 5 * 1024 * 1024
 IMAGE_MAGIC = {b"\xff\xd8\xff": "jpg", b"\x89PNG\r\n\x1a\n": "png"}
+IMAGE_TYPES = {".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
 
 app = FastAPI(title="Shopzzy onboarding API", version="1.0")
 # Auth is a bearer token, not a cookie, so allowing any origin doesn't expose sessions. Narrow it for production.
@@ -28,11 +30,11 @@ app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("SHOPZZY_CORS", 
 # A route, not a StaticFiles mount: Vercel copies mounted folders to its CDN at build time, before any upload exists.
 @app.get("/uploads/{phone}/{name}", include_in_schema=False)
 def get_upload(phone: str, name: str):
-    root = UPLOAD_DIR.resolve()
-    target = (root / phone / name).resolve()
-    if target.parent.parent != root or not target.is_file():
+    data = db.read_image(phone, name)
+    if data is None:
         raise HTTPException(404, "Not found")
-    return FileResponse(target)
+    return Response(data, media_type=IMAGE_TYPES.get(Path(name).suffix, "application/octet-stream"),
+                    headers={"X-Content-Type-Options": "nosniff"})
 
 
 class OtpSend(BaseModel):
@@ -113,7 +115,7 @@ def otp_verify(body: OtpVerify):
 def get_turn(s: dict = Depends(session)):
     turn = flow.turn(s)
     with db._lock:
-        if db.normalize_phone(s["phone"]) not in db.read_store():
+        if not db.has_seller(s["phone"]):
             done(s, turn)
     return turn
 
@@ -148,21 +150,22 @@ async def post_upload(kind: Literal["logo", "product"], file: UploadFile, s: dic
     if not ext:
         raise HTTPException(415, "Upload a JPG, PNG or WebP image")
     name = f"{kind}_{secrets.token_hex(8)}.{ext}"
-    folder = UPLOAD_DIR / s["phone"]
     with db._lock:
         fresh = db.load_session_by_phone(s["phone"])
         if fresh and int(fresh[0].get("reset_epoch", 0)) > int(s.get("reset_epoch", 0)):
             raise HTTPException(409, "Onboarding session was reset while request was in flight")
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / name).write_bytes(data)
+        try:
+            name = db.save_image(s["phone"], name, data)
+        except ValueError:
+            raise HTTPException(415, "Upload a JPG, PNG or WebP image")
         try:
             turn = flow.set_upload(s, kind, f"/uploads/{s['phone']}/{name}")
             return done(s, turn)
         except ValueError:
-            (folder / name).unlink(missing_ok=True)
+            db.delete_image(s["phone"], name)
             raise HTTPException(409, "Not expecting this upload right now")
         except HTTPException:
-            (folder / name).unlink(missing_ok=True)
+            db.delete_image(s["phone"], name)
             raise
 
 

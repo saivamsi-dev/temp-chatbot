@@ -4,7 +4,6 @@ shortcut: these write to the local database because Shopzzy's own APIs aren't kn
 body for a call to the real service once they are. The flow code only calls these functions.
 """
 import hashlib
-import json
 import logging
 import os
 import re
@@ -25,13 +24,9 @@ def _otp_hash(phone: str, code: str) -> str:
 
 def send_otp(phone: str) -> str | None:
     """The code sent, or None if asked again too soon."""
-    now = time.time()
-    with db.conn() as c:
-        row = c.execute("select sent_at from otps where phone = ?", (phone,)).fetchone()
-        if row and now - row["sent_at"] < OTP_RESEND_AFTER:
-            return None
-        code = f"{secrets.randbelow(10**6):06d}"
-        c.execute("insert or replace into otps values (?, ?, ?, 0, ?)", (phone, _otp_hash(phone, code), now + OTP_TTL, now))
+    code = f"{secrets.randbelow(10**6):06d}"
+    if not db.otp_start(phone, _otp_hash(phone, code), time.time(), OTP_TTL, OTP_RESEND_AFTER):
+        return None
     if os.environ.get("SHOPZZY_DEV") == "1":
         log.warning("DEV OTP for %s: %s", phone, code)
     else:
@@ -40,38 +35,31 @@ def send_otp(phone: str) -> str | None:
 
 
 def verify_otp(phone: str, code: str) -> bool:
-    with db.conn() as c:
-        row = c.execute("select * from otps where phone = ?", (phone,)).fetchone()
-        if not row or row["expires_at"] < time.time() or row["attempts"] >= OTP_MAX_ATTEMPTS:
-            return False
-        if not secrets.compare_digest(row["code_hash"], _otp_hash(phone, code.strip())):
-            c.execute("update otps set attempts = attempts + 1 where phone = ?", (phone,))
-            return False
-        c.execute("delete from otps where phone = ?", (phone,))
-    return True
-
-
-def _name_key(name: str) -> str:
-    return re.sub(r"\W+", "", name.lower())
+    return db.otp_check(phone, _otp_hash(phone, code.strip()), time.time(), OTP_MAX_ATTEMPTS)
 
 
 def store_name_taken(name: str, phone: str) -> bool:
-    key = _name_key(name)
+    key = db.name_key(name)
     norm_phone = db.normalize_phone(phone)
-    found = db.find_store(lambda st: _name_key(st.get("store_name", "")) == key)
+    if db.cloud:
+        return db.cloud.store_owner(key) not in (None, norm_phone)
+    found = db.find_store(lambda st: db.name_key(st.get("store_name", "")) == key)
     return bool(found) and found[0] != norm_phone
 
 
 def create_store(phone: str, fields: dict) -> dict:
     """Idempotent per phone: a retried request returns the store already made. Saved in ``sellers.json``."""
     norm_phone = db.normalize_phone(phone)
-    key = _name_key(fields["store_name"])
+    key = db.name_key(fields["store_name"])
+    if db.cloud:
+        return db.cloud.claim_store(norm_phone, fields["store_name"], rules.slugify(fields["store_name"]) or "store",
+                                    STORE_BASE_URL)
     with db.onboarding_store() as data:
         mine = data.get(norm_phone) or {}
         if mine.get("status") == "live" and mine.get("store_slug"):
             return {"slug": mine["store_slug"], "link": mine["store_link"], "name": mine["store_name"]}
         if any(
-            e.get("status") == "live" and _name_key(e.get("store_name", "")) == key and p != norm_phone
+            e.get("status") == "live" and db.name_key(e.get("store_name", "")) == key and p != norm_phone
             for p, e in data.items()
         ):
             raise ValueError("name_taken")

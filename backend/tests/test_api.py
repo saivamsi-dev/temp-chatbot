@@ -121,11 +121,19 @@ def test_pincode_retry_at_city_question(client, login, monkeypatch):
     assert t["fields"]["city"] == "Srikakulam" and t["step"] == "area"
 
 
+def png_bytes(size=(4, 4)):
+    import io
+    from PIL import Image
+    out = io.BytesIO()
+    Image.effect_noise(size, 90).save(out, "PNG")
+    return out.getvalue()
+
+
 def test_upload_checks(client, login):
     h, _ = login(phone="9000000003")
-    png = b"\x89PNG\r\n\x1a\n" + b"0" * 10
+    png = png_bytes()
     r = client.post("/onboarding/uploads/logo", files={"file": ("x.png", png)}, headers=h)
-    assert r.status_code == 200 and r.json()["fields"]["logo"]["url"].endswith(".png")
+    assert r.status_code == 200 and r.json()["fields"]["logo"]["url"].endswith((".png", ".webp"))
     r = client.post("/onboarding/uploads/logo", files={"file": ("x.png", b"<script>")}, headers=h)
     assert r.status_code == 415
     r = client.post("/onboarding/uploads/product", files={"file": ("x.png", png)}, headers=h)
@@ -144,7 +152,6 @@ def test_otp_guards(client):
 
 def test_crud_and_reset_keyed_by_phone(client, login):
     from app import db, shopzzy
-    from app.main import UPLOAD_DIR
 
     # (a) Create & Read: initialize clean human-readable entry under normalized phone key on OTP verify
     h, _ = login(phone="9000000007")
@@ -159,12 +166,13 @@ def test_crud_and_reset_keyed_by_phone(client, login):
     say = lambda **b: client.post("/onboarding/reply", json=b, headers=h).json()
     for b in ({"text": "Meera Nair"}, {"text": "spices"}, {"chips": ["food"]}, {"text": "Meera Spices"}):
         say(**b)
-    png = b"\x89PNG\r\n\x1a\n" + b"0" * 10
+    png = png_bytes()
     up = client.post("/onboarding/uploads/logo", files={"file": ("logo.png", png)}, headers=h)
     assert up.status_code == 200
     logo_url = up.json()["fields"]["logo"]["url"]
-    logo_file = UPLOAD_DIR / logo_url.removeprefix("/uploads/")
-    assert logo_file.is_file() and logo_file.parent.name == "9000000007"
+    assert logo_url.startswith("/uploads/9000000007/")
+    served = client.get(logo_url)
+    assert served.status_code == 200 and served.headers["content-type"].startswith("image/")
 
     entry_mid = db.read_store()["9000000007"]
     assert entry_mid["full_name"] == "Meera Nair"
@@ -177,7 +185,8 @@ def test_crud_and_reset_keyed_by_phone(client, login):
     mid_reset = client.post("/onboarding/reset", headers=h)
     assert mid_reset.status_code == 200
     assert mid_reset.json()["step"] == "full_name"
-    assert not logo_file.exists() and not logo_file.parent.exists()
+    assert client.get(logo_url).status_code == 404
+    assert db.cloud or not (db.images_dir() / "9000000007").exists()
     store_mid_reset = db.read_store()
     assert list(store_mid_reset.keys()).count("9000000007") == 1
     assert set(store_mid_reset["9000000007"].keys()) == {"phone", "status", "updated_at"}
@@ -246,3 +255,29 @@ def test_crud_and_reset_keyed_by_phone(client, login):
     assert entry_after["status"] == "in_progress"
     assert client.get("/onboarding", headers=h).json()["step"] == "full_name"
     assert not shopzzy.store_name_taken("Meera Spices", "9000000008")
+
+
+def test_name_and_link_have_one_owner(client):
+    from app import db, flow, shopzzy
+    a, b = "9000000021", "9000000022"
+    first = shopzzy.create_store(a, {"store_name": "Tara Toys"})
+    assert shopzzy.create_store(a, {"store_name": "Other"}) == first  # a retried request returns the same store
+    assert shopzzy.store_name_taken("tara  TOYS", b) and not shopzzy.store_name_taken("Tara Toys", a)
+    try:
+        shopzzy.create_store(b, {"store_name": "Tara-Toys"})
+        assert False, "Expected name_taken"
+    except ValueError:
+        pass
+    db.reset_onboarding(a, flow.new_session(a))
+    assert shopzzy.create_store(b, {"store_name": "Tara Toys"})["slug"] == "tara-toys"
+
+
+def test_large_photo_fits_firestore():
+    import pytest
+    from app import db
+    if not db.cloud:
+        pytest.skip("only Firestore limits document size")
+    small = db.cloud.shrink(png_bytes((2200, 2200)))
+    assert len(small) <= db.cloud.MAX_IMAGE_BYTES and small[8:12] == b"WEBP"
+    with pytest.raises(ValueError):
+        db.cloud.shrink(b"\x89PNG\r\n\x1a\n" + b"0" * 10)

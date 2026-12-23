@@ -7,7 +7,6 @@ import csv
 import json
 import os
 import re
-import time
 import urllib.request
 from functools import cache
 from pathlib import Path
@@ -102,12 +101,9 @@ def lookup(pin: str) -> dict | None:
 def _lookup(pin: str) -> dict | None:
     if pin in local():
         return local()[pin]
-    with db.conn() as c:
-        row = c.execute("select data from pincode_cache where pincode = ?", (pin,)).fetchone()
-    if row:
-        return json.loads(row["data"])
+    if saved := db.pincode_get(pin):
+        return saved
     found = fetch_online(pin)
     if found:  # only hits are cached, so an outage doesn't stick
-        with db.conn() as c:
-            c.execute("insert or replace into pincode_cache values (?, ?, ?)", (pin, json.dumps(found), time.time()))
+        db.pincode_put(pin, found)
     return found

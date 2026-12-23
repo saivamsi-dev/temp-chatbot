@@ -1,9 +1,16 @@
 import os
 import tempfile
+import urllib.request
 
 import pytest
 
 _tmp = tempfile.mkdtemp()
+os.environ.pop("FIREBASE_SERVICE_ACCOUNT", None)  # tests must never touch the real Firebase project
+if _emulator := os.environ.get("FIRESTORE_EMULATOR_HOST"):  # set it to run this same suite against Firestore
+    assert _emulator.startswith(("127.0.0.1:", "localhost:")), "only a local emulator may be wiped"
+    urllib.request.urlopen(urllib.request.Request(
+        f"http://{_emulator}/emulator/v1/projects/demo-shopzzy/databases/(default)/documents", method="DELETE"))
+    os.environ["GOOGLE_CLOUD_PROJECT"] = "demo-shopzzy"
 os.environ.update(
     SHOPZZY_DB=os.path.join(_tmp, "test.db"),
     SHOPZZY_DATA=os.path.join(_tmp, "seller_data"),
